@@ -1,0 +1,33 @@
+<div class="container">
+  <h2>Produtos</h2>
+  <a routerLink="/products/new" class="btn btn-primary mb-3">Novo Produto</a>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Preço</th>
+        <th>Descrição</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let product of products">
+        <td>{{ product.name }}</td>
+        <td>{{ product.price | currency:'BRL' }}</td>
+        <td>{{ product.description }}</td>
+        <td>
+          <div *ngIf="deleteConfirmationId !== product.id; else confirmBlock">
+            <a [routerLink]="['/products/edit', product.id]" class="btn btn-sm btn-info me-2">Editar</a>
+            <button (click)="deleteProduct(product.id)" class="btn btn-sm btn-danger">Excluir</button>
+          </div>
+          <ng-template #confirmBlock>
+            <span class="me-2">Tem certeza?</span>
+            <button (click)="confirmDelete(product.id!)" class="btn btn-sm btn-danger me-1">Sim</button>
+            <button (click)="cancelDelete()" class="btn btn-sm btn-secondary">Não</button>
+          </ng-template>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
